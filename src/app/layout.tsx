@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Encode_Sans } from "next/font/google";
 import "./globals.css";
+import { Navbar } from "./_component/Navbar/Navbar";
+import Footer from './_component/Footer/Footer';
+import '@fortawesome/fontawesome-free/css/all.css'
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import { Toaster } from "@/components/ui/sonner"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+import UserSessionProvider from "./UserSessionProvider";
+import CountProvider from "src/context/CountContext";
+const Encode_SansFont = Encode_Sans({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,9 +28,20 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${Encode_SansFont.className}`}
       >
-        {children}
+        <UserSessionProvider>
+          <CountProvider>
+            <Navbar />
+            <main className="p-5 ">
+
+              {children}
+            </main>
+
+            <Toaster />
+            <Footer />
+          </CountProvider>
+        </UserSessionProvider>
       </body>
     </html>
   );
